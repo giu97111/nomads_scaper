@@ -1,0 +1,23 @@
+# Dipendenze
+node_modules/
+pipeline/node_modules/
+dashboard/node_modules/
+dashboard/.next/
+
+# Variabili d'ambiente e chiavi – MAI committare
+.env
+.env.local
+*.env
+pipeline/.env
+dashboard/.env.local
+pipeline/keys.json
+
+# macOS
+.DS_Store
+
+# Log
+*.log
+logs/
+
+# Output pipeline
+pipeline/output/

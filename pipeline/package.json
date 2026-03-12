@@ -1,0 +1,20 @@
+{
+  "name": "nomads-scraper-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pipeline OSM + Gemini + Google Places per ristoranti",
+  "main": "orchestrator.js",
+  "scripts": {
+    "scrape": "node cli.js --save-local",
+    "scrape:osm": "node cli.js --save-local --osm-only",
+    "update-userinfo": "node update-userinfo-today.js"
+  },
+  "dependencies": {
+    "@googlemaps/google-maps-services-js": "^3.4.0",
+    "firebase-admin": "^12.0.0",
+    "@google/generative-ai": "^0.21.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.5",
+    "ngeohash": "^0.6.3"
+  }
+}

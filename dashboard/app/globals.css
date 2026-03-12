@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'mapbox-gl/dist/mapbox-gl.css';
+
+* { box-sizing: border-box; }
+
+body {
+  background: #0A0A0A;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* Scrollbar minimalista */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #141414; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+
+/* Mapbox overrides */
+.mapboxgl-ctrl-logo { display: none !important; }
+.mapboxgl-ctrl-attrib { display: none !important; }
+.mapboxgl-popup-content {
+  background: #141414 !important;
+  border: 1px solid #1F1F1F !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  color: #fff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+}
+.mapboxgl-popup-tip { border-top-color: #1F1F1F !important; }
+
+/* Geocoder */
+.mapboxgl-ctrl-geocoder {
+  background: #141414 !important;
+  border: 1px solid #1F1F1F !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+  width: 320px !important;
+  max-width: 320px !important;
+}
+.mapboxgl-ctrl-geocoder input {
+  color: #fff !important;
+  background: transparent !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.mapboxgl-ctrl-geocoder .suggestions {
+  background: #141414 !important;
+  border: 1px solid #1F1F1F !important;
+  border-radius: 12px !important;
+}
+.mapboxgl-ctrl-geocoder .suggestions > li > a {
+  color: #ccc !important;
+}
+.mapboxgl-ctrl-geocoder .suggestions > .active > a,
+.mapboxgl-ctrl-geocoder .suggestions > li > a:hover {
+  background: #1F1F1F !important;
+  color: #fff !important;
+}
+.mapboxgl-ctrl-geocoder--icon { fill: #9BA696 !important; }
+
+/* Animazioni */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-slide { animation: fadeSlideUp 0.25s ease forwards; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.pulse-dot { animation: pulse-dot 1.2s ease-in-out infinite; }
